@@ -415,77 +415,148 @@ button{
     color:white;
 }
 
-.cake{
+.cake-page{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:40px 20px;
+    color:white;
+}
 
-    position:relative;
-    margin:30px 0;
-    transform:scale(1.2);
+.cake-page h1{
+    font-size:42px;
+    margin-bottom:15px;
+}
+
+.cake-subtitle{
+    max-width:650px;
+    font-size:22px;
+    opacity:.95;
+    line-height:1.8;
+}
+
+.birthday-cake{
+    position: relative;
+    width: 320px;
+    height: 320px;
+    margin: 30px auto;
 }
 
 .candle{
+    position: absolute;
 
-    width:16px;
-    height:65px;
-    background:white;
-    margin:auto;
+    top: 18px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 14px;
+    height: 70px;
+
+    background: repeating-linear-gradient(
+        45deg,
+        #fff,
+        #fff 6px,
+        #ffd7e6 6px,
+        #ffd7e6 12px
+    );
+
+    border-radius: 10px;
 }
 
 #flame{
+    position: absolute;
 
-    font-size:34px;
-    margin-bottom:-5px;
-    text-align:center;
+    left: -135%;
+    top: -32px;
+
+    transform: translateX(-50%);
+
+    font-size: 36px;
+
+    line-height: 1;
+
+    z-index: 10;
+
+    animation: flicker .5s infinite alternate;
 }
 
-.cake-body{
-    width:240px;
-    height:120px;
+.cake-top{
 
-    background:
-    linear-gradient(
-        to bottom,
-        #fff,
-        #ffe5ec
-    );
+    position:absolute;
+    top:82px;
+    left:50%;
+    transform:translateX(-50%);
 
-    border-radius:25px;
-    margin:auto;
-    position:relative;
+    width:250px;
+    height:55px;
+
+    background:#fff;
+
+    border-radius:40px;
+
+    z-index:3;
+}
+
+.cake-bottom{
+
+    position:absolute;
+    top:120px;
+    left:50%;
+    transform:translateX(-50%);
+
+    width:280px;
+    height:150px;
+
+    background:#ffe5ef;
+
+    border-radius:0 0 28px 28px;
+
+    overflow:hidden;
 
     box-shadow:
-    0 10px 25px rgba(0,0,0,.15);
+        0 20px 35px rgba(255,105,180,.18);
 }
 
-.cake{
-    position:relative;
-    margin:30px 0;
-    transform:scale(1.2);
-}
+.cake-bottom::before{
 
-.cake::before{
     content:"";
 
     position:absolute;
 
-    width:180px;
-    height:80px;
+    left:0;
+    right:0;
+
+    top:55px;
+
+    height:18px;
+
+    background:#ffd1e1;
+}
+
+.cake-bottom::after{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:28px;
 
     background:
-    linear-gradient(
-        to bottom,
-        #fff,
-        #ffe5ec
-    );
+    radial-gradient(circle at 10% 0,#fff 18px,transparent 19px),
+    radial-gradient(circle at 30% 0,#fff 20px,transparent 21px),
+    radial-gradient(circle at 50% 0,#fff 18px,transparent 19px),
+    radial-gradient(circle at 70% 0,#fff 20px,transparent 21px),
+    radial-gradient(circle at 90% 0,#fff 18px,transparent 19px);
 
-    left:50%;
-    transform:translateX(-50%);
-
-    bottom:95px;
-
-    border-radius:20px;
-
-    box-shadow:
-    0 5px 15px rgba(0,0,0,.1);
+    background-repeat:no-repeat;
 }
 
 .love-page{
@@ -1174,9 +1245,12 @@ overflow-x:hidden;
 
 @media screen and (max-width:768px){
 
-    .countdown-page,
-    .cake-page{
+    .countdown-page{
         padding:70px 20px 40px;
+    }
+
+    .cake-page{
+        padding:70px 20px;
     }
 
     .countdown-page h3{
@@ -1219,19 +1293,78 @@ overflow-x:hidden;
     /* Cake */
 
     .cake-page h1{
-        font-size:42px !important;
-        line-height:1.25;
-        margin-bottom:35px;
+    font-size:62px;
+    font-weight:800;
+    letter-spacing:1px;
+    text-shadow:0 6px 20px rgba(0,0,0,.15);
     }
 
-    .cake{
-        transform:scale(.9);
-        margin:20px 0;
+    .cake-subtitle{
+        font-size:18px;
+        margin-bottom:45px;
+    }
+
+    .birthday-cake{
+        transform:scale(.95);
+        margin-bottom:45px;
     }
 
     #blowBtn{
-        width:90%;
-        max-width:320px;
+    margin-top:40px;
+    padding:18px 45px;
+    border:none;
+    border-radius:60px;
+    background:white;
+    color:#ff4f9a;
+    font-size:22px;
+    font-weight:bold;
+    box-shadow:0 15px 35px rgba(255,120,170,.35);
+    transition:.35s;
     }
 
+    #blowBtn:hover{
+    transform:
+        translateY(-6px)
+        scale(1.05);
+    }
+
+    .icing{
+
+    position:absolute;
+
+    top:132px;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    width:280px;
+
+    height:18px;
+
+    background:#ff8cb8;
+
+    border-radius:20px;
+
+    clip-path:polygon(
+        0 50%,
+        8% 80%,
+        16% 50%,
+        24% 80%,
+        32% 50%,
+        40% 80%,
+        48% 50%,
+        56% 80%,
+        64% 50%,
+        72% 80%,
+        80% 50%,
+        88% 80%,
+        96% 50%,
+        100% 50%,
+        100% 100%,
+        0 100%
+    );
+
+    z-index:5;
+    }
 }
